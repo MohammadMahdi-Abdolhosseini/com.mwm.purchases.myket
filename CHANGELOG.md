@@ -2,6 +2,7 @@
 
 ## [0.1.1] - 2026-11-29
 
+- Expose the restart-required state when the native billing callback cannot be correlated.
 - Add the package adoption skill and update the integration guidance.
 
 ## Unreleased
