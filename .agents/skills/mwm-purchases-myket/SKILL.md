@@ -11,7 +11,7 @@ Install the Purchases dependency. Use a Myket preset or `STORE_MYKET`, create on
 
 ## Best practices
 
-Keep Cobal's game-owned SKU and ownership namespace mapping. The reviewed adapter covers in-app products without subscriptions or offer tokens. Preserve the callback isolation after a timeout because callbacks lack a request ID.
+Preserve the game-owned SKU and ownership namespace mapping. The reviewed adapter covers in-app products without subscriptions or offer tokens. Preserve the callback isolation after a timeout because callbacks lack a request ID.
 
 ## Verify the integration
 
