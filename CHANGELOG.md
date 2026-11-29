@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Expose MyketRestartRequiredException for timeouts and subsequent attempts on an ambiguous session. Restart and restore purchases to recover.
+
 ## 0.1.0
 
 - Add Myket purchase, pricing, restore, and consume through Myket Billing Unity 2.2.

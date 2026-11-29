@@ -26,7 +26,7 @@ namespace Mwm.Purchases.Myket
                     timedOut = true;
                     IsConnected = false;
                     cancellationToken.ThrowIfCancellationRequested();
-                    throw new TimeoutException("Myket billing did not respond.");
+                    throw new MyketRestartRequiredException();
                 }
 
                 return await pending.Task;

@@ -9,6 +9,12 @@ using UnityEngine.Scripting;
 
 namespace Mwm.Purchases.Myket
 {
+    public sealed class MyketRestartRequiredException : TimeoutException
+    {
+        internal MyketRestartRequiredException()
+            : base("Myket stopped responding. Restart the game and restore purchases.") { }
+    }
+
     [Preserve]
     public sealed partial class MyketPaymentProvider : MonoBehaviour, IPaymentProvider
     {
@@ -157,7 +163,7 @@ namespace Mwm.Purchases.Myket
             try
             {
                 if (timedOut)
-                    throw new InvalidOperationException("Myket stopped responding. Restart the game to retry billing.");
+                    throw new MyketRestartRequiredException();
                 return await operation();
             }
             finally
