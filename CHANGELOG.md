@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.1] - 2026-11-29
+
+- Add the package adoption skill and update the integration guidance.
+
 ## Unreleased
 
 - Expose MyketRestartRequiredException for timeouts and subsequent attempts on an ambiguous session. Restart and restore purchases to recover.
