@@ -1,0 +1,4 @@
+{
+  "name": "Mwm.Purchases.Myket",
+  "references": ["Mwm.Purchases"]
+}

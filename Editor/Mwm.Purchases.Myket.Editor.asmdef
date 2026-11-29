@@ -1,0 +1,5 @@
+{
+  "name": "Mwm.Purchases.Myket.Editor",
+  "includePlatforms": ["Editor"],
+  "references": ["Mwm.Purchases.Myket"]
+}
