@@ -7,6 +7,8 @@
 
 ## Unreleased
 
+- Add the MIT license for MWM-owned code and documentation.
+
 - Expose MyketRestartRequiredException for timeouts and subsequent attempts on an ambiguous session. Restart and restore purchases to recover.
 
 ## 0.1.0
