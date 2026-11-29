@@ -11,8 +11,24 @@ namespace Mwm.Purchases.Myket
     {
         public int callbackOrder => 110;
 
+        private static void AddGoogleMirror(string settingsPath)
+        {
+            const string mirror = "https://maven.aliyun.com/repository/google";
+            string settings = File.ReadAllText(settingsPath);
+            if (settings.Contains(mirror))
+                return;
+
+            string repository = $"maven {{ url '{mirror}' }}";
+            string updated = System.Text.RegularExpressions.Regex.Replace(settings, @"(?m)^([ \t]*)google\(\)[ \t]*\r?$",
+                match => match.Groups[1].Value + repository + "\n" + match.Value);
+            if (updated == settings)
+                updated += "\ndependencyResolutionManagement { repositories { " + repository + " } }\n";
+            File.WriteAllText(settingsPath, updated);
+        }
+
         public void OnPostGenerateGradleAndroidProject(string path)
         {
+            AddGoogleMirror(Path.Combine(path, "..", "settings.gradle"));
             string store = Environment.GetEnvironmentVariable("MWM_ANDROID_STORE");
             var defines = PlayerSettings.GetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.Android);
             bool myket = store == null ? defines.Split(';').Contains("STORE_MYKET") : store == "myket";

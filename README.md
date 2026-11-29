@@ -13,3 +13,5 @@ if (await provider.ConnectAsync(cancellationToken))
 ```
 
 The package resolves `ir.myket:billing-unity:2.2` from Myket Maven and supplies the Android manifest placeholders and shrinker rules. Use an MWM Myket preset or set the `STORE_MYKET` Android scripting symbol for an ordinary Android build. Billing Unity 2.2 supports in-app products. Configure the game's Myket SKU mapping through `StoreProduct`.
+
+The Android Gradle setup adds the Aliyun Google Maven mirror alongside Google's repository. It preserves existing project repository settings.
