@@ -148,7 +148,7 @@ namespace Mwm.Purchases.Myket
                 verified = security.CallStatic<bool>("verifyPurchase", publicKey, original, signature);
             }
             return new StoreTransaction((string)item["productId"], token, (string)item["orderId"],
-                verified ? StorePurchaseStatus.Purchased : StorePurchaseStatus.Failed, receipt.ToString(Newtonsoft.Json.Formatting.None));
+                verified ? StorePurchaseStatus.Purchased : StorePurchaseStatus.Failed, original, signature);
         }
 
         private async Task<T> Run<T>(Func<Task<T>> operation, CancellationToken cancellationToken)
