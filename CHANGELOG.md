@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.3] - 2026-12-05
+
+- Update the README and package adoption skill.
+
 ## [0.1.1] - 2026-11-29
 
 - Expose the restart-required state when the native billing callback cannot be correlated.
