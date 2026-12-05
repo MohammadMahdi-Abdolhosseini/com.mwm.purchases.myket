@@ -1,24 +1,24 @@
 ---
 name: mwm-purchases-myket
-description: Use when using the com.mwm.purchases.myket adapter for Unity Myket billing, in-app purchases, or restore.
+description: Use when using the Myket adapter for Unity in-app checkout, SKU pricing, restore, or consumable purchases.
 ---
 
-# MWM purchases myket
+# MWM Myket Billing
 
-## Implementations
+## How to use
 
-Install the Purchases dependency. Use a Myket preset or `STORE_MYKET`, create one `MyketPaymentProvider` on the main thread, connect, and inject it into `PurchaseService`. Disconnect during teardown.
+Install MWM Purchases and this adapter. Select the Myket build preset or set `STORE_MYKET` for an ordinary Android build. Use the app's Myket public billing key. The adapter resolves Myket Billing Unity and supplies the Android build integration.
+
+## Implementation
+
+Call `MyketPaymentProvider.Create` once on the Unity main thread. Connect it, map stable game product IDs to actual Myket SKUs, and inject the provider into `PurchaseService`. Run `RestoreAsync` from the billing owner and disconnect at teardown. Use in-app products without subscription or offer-token flows.
 
 ## Best practices
 
-Preserve the game-owned SKU and ownership namespace mapping. The reviewed adapter covers in-app products without subscriptions or offer tokens. Preserve the callback isolation after a timeout because callbacks lack a request ID.
+Use one callback receiver. Treat missing SKU metadata as unavailable and disable checkout until the price lookup succeeds. On `MyketRestartRequiredException`, guide the player to restart, then restore and reconcile inventory. Reusing the timed-out session can leave callbacks ambiguous. Preserve Myket's ownership and reward token namespace when migrating.
 
-## Verify the integration
+## Verify
 
-Verify the manifest and Gradle settings and test timeout, restore, and consume on a Myket device.
+On a Myket Android build, check resolved Gradle dependencies, SKU prices, canceled checkout, restore, consumption, and recovery after an interrupted checkout.
 
-## Use cases
-
-Restore a nonconsumable from Myket inventory. Show recovery instructions after a restart-required callback failure.
-
-For complete setup and dependency details, read README.md and package.json from the installed package or its matching Git tag. Check the project manifest and lockfile for the revision actually in use.
+For exact dependencies and supported versions, check the installed package's README and package.json and match them to the project's manifest and lockfile.
