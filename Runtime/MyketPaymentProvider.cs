@@ -83,8 +83,7 @@ namespace Mwm.Purchases.Myket
             Run<IReadOnlyList<StoreTransaction>>(async () =>
             {
                 EnsureConnected();
-                return (await QueryPurchases(cancellationToken)).Select(ReadPurchase)
-                    .Where(item => item.Status == StorePurchaseStatus.Purchased).ToArray();
+                return (await QueryPurchases(cancellationToken)).Select(ReadPurchase).ToArray();
             }, cancellationToken);
 
         public async Task<StoreTransaction> PurchaseAsync(string sku, ProductKind kind, string payload, string offerToken,

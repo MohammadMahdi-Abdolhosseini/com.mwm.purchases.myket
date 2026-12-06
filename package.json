@@ -1,6 +1,6 @@
 {
   "name": "com.mwm.purchases.myket",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "displayName": "MWM Myket Billing",
   "description": "Myket billing for MWM Purchases.",
   "unity": "6000.0",

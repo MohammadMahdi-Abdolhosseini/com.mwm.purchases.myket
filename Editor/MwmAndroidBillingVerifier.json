@@ -1,0 +1,11 @@
+{
+  "storeId": "myket",
+  "id": "myket",
+  "permissions": [
+    "ir.mservices.market.BILLING"
+  ],
+  "dex": [
+    "Lir/myket/billingclient/MyketIABPlugin;",
+    "Lir/myket/billingclient/"
+  ]
+}

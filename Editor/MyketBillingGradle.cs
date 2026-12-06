@@ -28,12 +28,12 @@ namespace Mwm.Purchases.Myket
 
         public void OnPostGenerateGradleAndroidProject(string path)
         {
-            AddGoogleMirror(Path.Combine(path, "..", "settings.gradle"));
             string store = Environment.GetEnvironmentVariable("MWM_ANDROID_STORE");
             var defines = PlayerSettings.GetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.Android);
             bool myket = store == null ? defines.Split(';').Contains("STORE_MYKET") : store == "myket";
             if (!myket)
                 return;
+            AddGoogleMirror(Path.Combine(path, "..", "settings.gradle"));
             AppendOnce(Path.Combine(path, "build.gradle"),
                 "dependencies { implementation 'ir.myket:billing-unity:2.2' }");
             AppendOnce(Path.Combine(path, "..", "settings.gradle"),
